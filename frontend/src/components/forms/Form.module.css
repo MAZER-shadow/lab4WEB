@@ -1,0 +1,598 @@
+.formContainer {
+    padding: 15px; 
+    background: white;
+    border-radius: 8px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.formTitle {
+    text-align: center;
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.formGroup {
+    margin-bottom: 5px;
+}
+
+.label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 200;
+    color: #555;
+}
+
+.inputField {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 8px;
+    margin-bottom: 0;
+}
+
+.inputField:focus {
+    border-color: #4CAF50;
+    outline: none;
+}
+
+.textInput {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e1e5e9;
+    border-radius: 12px;
+    box-sizing: border-box;
+    font-size: 15px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    color: #2c3e50;
+    margin-bottom: 10;
+}
+
+.textInput:focus {
+    border-color: #4CAF50;
+    outline: none;
+    background: linear-gradient(135deg, #ffffff 0%, #f0f9f0 100%);
+    box-shadow: 0 4px 20px rgba(76, 175, 80, 0.15);
+    transform: translateY(-1px);
+}
+
+.textInput::placeholder {
+    color: #95a5a6;
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.textInput:focus::placeholder {
+    color: #7f8c8d;
+}
+
+.textInput:hover {
+    border-color: #4CAF50;
+    box-shadow: 0 3px 12px rgba(76, 175, 80, 0.1);
+}
+
+.selectInput {
+    width: 100%;
+    padding: 10px 15px;
+    border: 2px solid #e1e5e9;
+    border-radius: 12px;
+    box-sizing: border-box;
+    font-size: 14px;
+    font-weight: 500;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    color: #2c3e50;
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+.selectInput:focus {
+    border-color: #4CAF50;
+    outline: none;
+    background: linear-gradient(135deg, #ffffff 0%, #f0f9f0 100%);
+    box-shadow: 0 4px 20px rgba(76, 175, 80, 0.15);
+    transform: translateY(-1px);
+}
+
+.selectInput:hover {
+    border-color: #4CAF50;
+    box-shadow: 0 3px 12px rgba(76, 175, 80, 0.1);
+}
+
+.submitButton {
+    width: 100%;
+    padding: 10px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 5px;
+}
+
+.submitButton:hover {
+    background-color: #45a049;
+}
+
+.errorMessage {
+    color: #dc3545;
+    margin-top: 10px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.checkboxGroup {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.checkboxLabel {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkboxInput {
+    display: none;
+}
+
+.checkboxText {
+    padding: 12px 14px;
+    background-color: #f5f5f5;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-weight: 400;
+    transition: all 0.3s ease;
+    color: #555;
+    min-width: 70px;
+    text-align: center;
+    display: inline-block;
+}
+
+.checkboxInput:checked + .checkboxText,
+.checkboxLabel:has(input:checked) .checkboxText {
+    background-color: #4CAF50;
+    border-color: #4CAF50;
+    color: white;
+}
+
+.checkboxLabel:hover .checkboxText {
+    border-color: #4CAF50;
+    background-color: #f0f9f0;
+}
+
+.checkboxLabel:has(input:checked):hover .checkboxText {
+    background-color: #45a049;
+}
+
+/* Стиль для уведомлений */
+.notification {
+    margin-top: 15px;
+    padding: 12px 16px;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    border-radius: 8px;
+    color: #721c24;
+    font-size: 14px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.loginFormContainer {
+    position: relative;
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.formContainer {
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.formTitle {
+    text-align: center;
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.loginFormGroup {
+    margin-bottom: 20px;
+}
+
+.registerFormGroup {
+    margin-bottom: 15px;
+}
+
+.label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+    font-size: 14px;
+}
+
+.bigLabel {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.textInput {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e1e5e9;
+    border-radius: 12px;
+    box-sizing: border-box;
+    font-size: 15px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    color: #2c3e50;
+    margin-bottom: 0;
+}
+
+.textInput:focus {
+    border-color: #4CAF50;
+    outline: none;
+    background: linear-gradient(135deg, #ffffff 0%, #f0f9f0 100%);
+    box-shadow: 0 4px 20px rgba(76, 175, 80, 0.15);
+    transform: translateY(-1px);
+}
+
+.textInput::placeholder {
+    color: #95a5a6;
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.textInput:focus::placeholder {
+    color: #7f8c8d;
+}
+
+.textInput:hover {
+    border-color: #4CAF50;
+    box-shadow: 0 3px 12px rgba(76, 175, 80, 0.1);
+}
+
+.selectInput {
+    width: 100%;
+    padding: 10px 15px;
+    border: 2px solid #e1e5e9;
+    border-radius: 12px;
+    box-sizing: border-box;
+    font-size: 14px;
+    font-weight: 500;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    color: #2c3e50;
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+.selectInput:focus {
+    border-color: #4CAF50;
+    outline: none;
+    background: linear-gradient(135deg, #ffffff 0%, #f0f9f0 100%);
+    box-shadow: 0 4px 20px rgba(76, 175, 80, 0.15);
+    transform: translateY(-1px);
+}
+
+.selectInput:hover {
+    border-color: #4CAF50;
+    box-shadow: 0 3px 12px rgba(76, 175, 80, 0.1);
+}
+
+.buttonGroup {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    width: 100%;
+    flex-direction: row;
+}
+@media (max-width: 480px) {
+    .buttonGroup {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+.loginSubmitButton {
+    flex: 1;
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    letter-spacing: 0.5px;
+    min-height: 50px;
+}
+
+.loginSubmitButton:first-child {
+    background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+    color: white;
+}
+
+.loginSubmitButton:first-child:hover {
+    background: linear-gradient(135deg, #45a049 0%, #2e7d32 100%);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+    transform: translateY(-2px);
+}
+.loginSubmitButton:first-child:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(76, 175, 80, 0.5);
+}
+
+.loginSubmitButton:last-child {
+    background-color: #f0f4f7;
+    color: #4CAF50;
+    border: 2px solid #4CAF50;
+    box-shadow: none;
+}
+
+.loginSubmitButton:last-child:hover {
+    background-color: #e0e6eb;
+    box-shadow: 0 3px 10px rgba(76, 175, 80, 0.1);
+    transform: translateY(-2px);
+}
+.loginSubmitButton:last-child:active {
+    transform: translateY(0);
+}
+
+
+.submitButton {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 15px;
+}
+.submitButton:hover {
+    background: linear-gradient(135deg, #45a049 0%, #2e7d32 100%);
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+    transform: translateY(-1px);
+}
+.submitButton:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(76, 175, 80, 0.5);
+}
+
+.submitButtonRed {
+    width: 100%;
+    padding: 12px;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 15px;
+}
+
+.submitButtonRed:hover {
+    background-color: #c82333;
+    box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+    transform: translateY(-1px);
+}
+.submitButtonRed:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(220, 53, 69, 0.5);
+}
+
+.registerDialog {
+    padding: 0;
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    max-width: 400px;
+    width: 90%;
+}
+
+.registerDialog::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+.animatableDialog {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.animatableDialog[open] {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.animatableDialog[closing] {
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+.registerFormContainer {
+    padding: 25px;
+    position: relative;
+}
+
+.registerSuccessContainer {
+    padding: 30px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+}
+
+.registerSuccessButtonWrapper {
+    width: 50%;
+    min-width: 100px;
+}
+
+.errorMessage {
+    color: #dc3545;
+    margin-top: 5px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+    display: block;
+}
+
+.errorMessageBig {
+    color: #721c24;
+    margin-top: 15px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px;
+    border: 1px solid #f5c6cb;
+    background-color: #f8d7da;
+    border-radius: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.loadingOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    border-radius: 16px;
+}
+
+.loadingOverlay:before {
+    content: '';
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #4CAF50;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.formGroup {
+    margin-bottom: 5px;
+}
+.inputField {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 8px;
+    margin-bottom: 0;
+}
+.inputField:focus {
+    border-color: #4CAF50;
+    outline: none;
+}
+.checkboxGroup {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.checkboxLabel {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+.checkboxInput {
+    display: none;
+}
+.checkboxText {
+    padding: 12px 14px;
+    background-color: #f5f5f5;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-weight: 400;
+    transition: all 0.3s ease;
+    color: #555;
+    min-width: 70px;
+    text-align: center;
+    display: inline-block;
+}
+.checkboxInput:checked + .checkboxText,
+.checkboxLabel:has(input:checked) .checkboxText {
+    background-color: #4CAF50;
+    border-color: #4CAF50;
+    color: white;
+}
+.checkboxLabel:hover .checkboxText {
+    border-color: #4CAF50;
+    background-color: #f0f9f0;
+}
+.checkboxLabel:has(input:checked):hover .checkboxText {
+    background-color: #45a049;
+}
+.notification {
+    margin-top: 15px;
+    padding: 12px 16px;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    border-radius: 8px;
+    color: #721c24;
+    font-size: 14px;
+    text-align: center;
+    font-weight: 500;
+}
+
+
+.registerDialog {
+    margin: auto;
+    border: none; 
+    padding: 0; 
+    
+    z-index: 1000;
+}

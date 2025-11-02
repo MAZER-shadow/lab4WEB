@@ -1,0 +1,91 @@
+.graphContainer {
+    border: 3px solid #ccc;
+    border-radius: 10px;
+    padding: 15px;
+    
+    background-color: #ffffff;
+    width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.graphContainer h2 {
+    color: rgb(5, 255, 47);
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.graphText {
+    cursor: default;
+}
+
+@media screen and (max-width: 705px) {
+    .graphContainer {
+        padding: 15px;
+        text-align: center;
+    }
+    
+    .graphContainer h2 {
+        margin-bottom: 15px;
+    }
+    
+    .graphContainer svg {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+.graphShapeColor {
+    fill: #1583a7;
+    stroke: rgb(59, 135, 241);
+    stroke-width: 3;
+}
+
+.shapesGroup {
+    fill: #302f2d;
+}
+
+.labelsGroup {
+    fill: rgb(0, 0, 0);
+    font-size: 14px;
+}
+
+.axesGroup {
+    stroke: rgb(0, 0, 0);
+}
+
+.axisArrow {
+    fill: rgb(0, 0, 0);
+}
+
+.shapesGroup rect,
+.shapesGroup polygon,
+.shapesGroup path {
+    stroke: black;
+    stroke-width: 1;
+}
+
+.crosshair line {
+    stroke: #FF5733; 
+    stroke-width: 1;
+    stroke-dasharray: 5 5; 
+    pointer-events: none;
+}
+
+.crosshairText {
+    fill: #FF5733; 
+    font-size: 12px;
+    font-weight: bold;
+    pointer-events: none; 
+    user-select: none; 
+    text-shadow: 1px 1px 2px #000; 
+}
+
+.svgContainer svg {
+    cursor: default; 
+}
+
+.activeGraph {
+    cursor: crosshair !important; 
+}

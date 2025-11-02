@@ -1,0 +1,40 @@
+services:
+  postgres-db:
+    image: postgres:15-alpine
+    container_name: user-management-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: appdb
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: mysecretpassword
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  app-service:
+    build: .
+    image: user-management-service:latest
+    container_name: user-management-app
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/appdb
+      SPRING_DATASOURCE_USERNAME: appuser
+      SPRING_DATASOURCE_PASSWORD: mysecretpassword
+      SPRING_APPLICATION_NAME: user-management-service
+
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    restart: always
+
+volumes:
+  postgres_data:

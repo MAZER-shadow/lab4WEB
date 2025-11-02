@@ -1,0 +1,18 @@
+.header {
+  margin: 20px;
+  padding: 30px 30px;
+  text-align: center;
+  background-color: #055bbe8b;
+  border-radius: 20px;
+}
+
+.header h1 {
+  margin: 0 0 10px 0;
+  color: rgb(0, 0, 0);
+}
+
+.header p {
+  margin: 5px 0;
+  color: rgb(0, 0, 0);
+  font-size: 18px;
+}
