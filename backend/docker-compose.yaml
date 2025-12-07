@@ -1,15 +1,18 @@
 services:
-  postgres-db:
-    image: postgres:15-alpine
-    container_name: user-management-postgres
-    ports:
-      - "5432:5432"
+  postgres:
+    image: postgres:latest
+
+    container_name: some-postgres-docker-compose
+
     environment:
-      POSTGRES_DB: appdb
       POSTGRES_USER: appuser
       POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_DB: appdb
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql
+    ports:
+      - "5432:5432"
+
     restart: always
 
     healthcheck:
@@ -17,24 +20,22 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
-      start_period: 10s
 
   app-service:
     build: .
     image: user-management-service:latest
     container_name: user-management-app
     ports:
-      - "8080:8080"
+      - "3002:3002"
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/appdb
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/appdb
       SPRING_DATASOURCE_USERNAME: appuser
       SPRING_DATASOURCE_PASSWORD: mysecretpassword
       SPRING_APPLICATION_NAME: user-management-service
 
     depends_on:
-      postgres-db:
+      postgres:
         condition: service_healthy
     restart: always
-
 volumes:
   postgres_data:
