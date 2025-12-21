@@ -28,7 +28,7 @@ services:
     ports:
       - "3002:3002"
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/appdb
+      SPRING_R2DBC_URL: r2dbc:postgresql://postgres:5432/appdb
       SPRING_DATASOURCE_USERNAME: appuser
       SPRING_DATASOURCE_PASSWORD: mysecretpassword
       SPRING_APPLICATION_NAME: user-management-service

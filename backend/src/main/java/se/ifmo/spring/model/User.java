@@ -1,10 +1,11 @@
 package se.ifmo.spring.model;
 
-import jakarta.persistence.*;
 import lombok.*;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.relational.core.mapping.Column;
+import org.springframework.data.relational.core.mapping.Table;
 
-@Entity
-@Table(name = "users")
+@Table("users")
 @Getter
 @Setter
 @ToString(onlyExplicitlyIncluded = true)
@@ -12,12 +13,11 @@ import lombok.*;
 @AllArgsConstructor
 public class User {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "password_hash", nullable = false)
+    @Column("password_hash")
     private String passwordHash;
 
-    @Column(name = "login")
+    @Column("login")
     private String login;
 }

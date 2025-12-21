@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import reactor.core.publisher.Mono;
 import se.ifmo.spring.dto.AuthResponse;
 import se.ifmo.spring.dto.LoginRequest;
 import se.ifmo.spring.dto.RegisterRequest;
@@ -18,14 +19,14 @@ public class AuthController {
     private final UserService userService;
 
     @PostMapping("/register")
-    public ResponseEntity<AuthResponse> register(@RequestBody RegisterRequest registerRequest) {
-        AuthResponse response = userService.registerUser(registerRequest);
-        return ResponseEntity.ok(response);
+    public Mono<ResponseEntity<AuthResponse>> register(@RequestBody RegisterRequest registerRequest) {
+        return userService.registerUser(registerRequest)
+                .map(ResponseEntity::ok);
     }
 
     @PostMapping("/login")
-    public ResponseEntity<AuthResponse> login(@RequestBody LoginRequest loginRequest) {
-        AuthResponse response = userService.authenticateUser(loginRequest);
-        return ResponseEntity.ok(response);
+    public Mono<ResponseEntity<AuthResponse>> login(@RequestBody LoginRequest loginRequest) {
+        return userService.authenticateUser(loginRequest)
+                .map(ResponseEntity::ok);
     }
 }

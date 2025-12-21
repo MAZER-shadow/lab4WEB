@@ -1,18 +1,21 @@
 package se.ifmo.spring.repository;
 
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.r2dbc.repository.Query;
+import org.springframework.data.repository.reactive.ReactiveCrudRepository;
 import org.springframework.stereotype.Repository;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 import se.ifmo.spring.model.Hit;
-import se.ifmo.spring.model.User;
-
-import java.util.List;
 
 @Repository
-public interface HitRepository extends JpaRepository<Hit, Long> {
+public interface HitRepository extends ReactiveCrudRepository<Hit, Long> {
 
-    void deleteByUser(User user);
+    Mono<Void> deleteByUserId(Long userId);
 
-    Page<Hit> findByUser(User user, Pageable pageable);
+    Flux<Hit> findByUserId(Long userId);
+
+    @Query("SELECT * FROM hit WHERE user_id = :userId ORDER BY time_start DESC, x DESC LIMIT :limit OFFSET :offset")
+    Flux<Hit> findByUserIdWithPagination(Long userId, int limit, long offset);
+
+    Mono<Long> countByUserId(Long userId);
 }

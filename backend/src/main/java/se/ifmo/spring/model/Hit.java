@@ -1,13 +1,14 @@
 package se.ifmo.spring.model;
 
-import jakarta.persistence.*;
 import lombok.*;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.relational.core.mapping.Column;
+import org.springframework.data.relational.core.mapping.Table;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 
-@Entity
-@Table(name = "hit")
+@Table("hit")
 @Getter
 @Setter
 @ToString(onlyExplicitlyIncluded = true)
@@ -16,34 +17,26 @@ import java.time.OffsetDateTime;
 @Builder
 public class Hit {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(
-            name = "x",
-            precision = 30,
-            scale = 15,
-            columnDefinition = "NUMERIC(30, 15)"
-    )
+    @Column("x")
     private BigDecimal x;
 
-    @Column(
-            name = "y",
-            precision = 30,
-            scale = 15,
-            columnDefinition = "NUMERIC(30, 15)"
-    )
+    @Column("y")
     private BigDecimal y;
 
+    @Column("r")
     private int r;
 
+    @Column("hit_status")
     private boolean hitStatus;
 
+    @Column("execution_time")
     private long executionTime;
 
+    @Column("time_start")
     private OffsetDateTime timeStart;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+    @Column("user_id")
+    private Long userId;
 }

@@ -3,16 +3,14 @@ package se.ifmo.spring.controller;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
-import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import reactor.core.publisher.Mono;
 import se.ifmo.spring.dto.HitRequest;
 import se.ifmo.spring.dto.HitResponse;
+import se.ifmo.spring.dto.PageResponse;
 import se.ifmo.spring.security.CustomUserDetails;
 import se.ifmo.spring.service.HitService;
 
@@ -26,41 +24,30 @@ public class HitController {
     private final HitService hitService;
 
     @PostMapping
-    public ResponseEntity<Page<HitResponse>> checkHit(
+    public Mono<ResponseEntity<PageResponse<HitResponse>>> checkHit(
             @RequestBody @Valid HitRequest hitRequest,
-            @PageableDefault(
-                    size = 10,
-                    page = 0,
-                    sort = {"timeStart", "x"},
-                    direction = Sort.Direction.DESC
-            ) Pageable pageable,
+            @RequestParam(name = "page", defaultValue = "0") int page,
+            @RequestParam(name = "size", defaultValue = "10") int size,
             @AuthenticationPrincipal CustomUserDetails customUserDetails) {
-        hitService.checkHit(hitRequest, customUserDetails.getId());
 
-        Page<HitResponse> response = hitService.getHits(customUserDetails.getId(), pageable);
-
-        return ResponseEntity.ok(response);
+        return hitService.checkHit(hitRequest, customUserDetails.getId())
+                .then(hitService.getHits(customUserDetails.getId(), page, size))
+                .map(ResponseEntity::ok);
     }
 
     @GetMapping
-    public ResponseEntity<Page<HitResponse>> getHits(
-            @PageableDefault(
-                    size = 10,
-                    page = 0,
-                    sort = {"timeStart", "x"},
-                    direction = Sort.Direction.DESC
-            ) Pageable pageable,
+    public Mono<ResponseEntity<PageResponse<HitResponse>>> getHits(
+            @RequestParam(name = "page", defaultValue = "0") int page,
+            @RequestParam(name = "size", defaultValue = "10") int size,
             @AuthenticationPrincipal CustomUserDetails customUserDetails) {
 
-        Page<HitResponse> response = hitService.getHits(customUserDetails.getId(), pageable);
-
-        return ResponseEntity.ok(response);
-
+        return hitService.getHits(customUserDetails.getId(), page, size)
+                .map(ResponseEntity::ok);
     }
 
     @DeleteMapping
-    public ResponseEntity<?> deleteHits(@AuthenticationPrincipal CustomUserDetails customUserDetails) {
-        hitService.deleteHits(customUserDetails.getId());
-        return ResponseEntity.noContent().build();
+    public Mono<ResponseEntity<Void>> deleteHits(@AuthenticationPrincipal CustomUserDetails customUserDetails) {
+        return hitService.deleteHits(customUserDetails.getId())
+                .then(Mono.just(ResponseEntity.noContent().<Void>build()));
     }
 }

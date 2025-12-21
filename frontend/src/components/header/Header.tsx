@@ -6,8 +6,8 @@ export class Header extends React.Component {
     render() {
         return (
             <header className={styles.header}>
-                <p>Девятых Павел P3210</p>
-                <p>Вариант 11</p>
+                <p>Кудрявцева Руслана P3217</p>
+                <p>Вариант 7543</p>
             </header>
         );
     }
