@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import se.ifmo.spring.service.serializer.SmartBigDecimalSerializer;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 
 @Data
@@ -27,5 +28,5 @@ public class HitResponse {
 
     private long executionTime;
 
-    private OffsetDateTime timeStart;
+    private LocalDateTime timeStart;
 }

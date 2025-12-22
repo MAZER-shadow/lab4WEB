@@ -16,6 +16,7 @@ import se.ifmo.spring.repository.UserRepository;
 
 import java.math.BigDecimal;
 import java.time.Duration;
+import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.util.List;
 
@@ -30,7 +31,8 @@ public class HitService {
 
     @Transactional
     public Mono<Void> checkHit(HitRequest hitRequest, Long userId) {
-        OffsetDateTime timeStart = OffsetDateTime.now();
+//        OffsetDateTime timeStart = OffsetDateTime.now();
+        LocalDateTime timeStart = LocalDateTime.now();
 
         acceptableValueValidator.verifyData(hitRequest);
         BigDecimal y = hitRequest.getY();
@@ -42,7 +44,7 @@ public class HitService {
                     List<Hit> hitList = hitRequest.getXList().stream()
                             .map(x -> {
                                 boolean isHit = hitDetector.identifyHit(x, y, r);
-                                Duration duration = Duration.between(timeStart, OffsetDateTime.now());
+                                Duration duration = Duration.between(timeStart, LocalDateTime.now());
                                 long executionTime = duration.toMillis();
                                 return Hit.builder()
                                         .x(x)

@@ -18,7 +18,7 @@ export interface HitResponse {
     r: number;
     hitStatus: boolean;
     executionTime: number;
-    timeStart: string;
+    timeStart: number[]; // [year, month, day, hour, minute, second, nanoseconds]
 }
 
 export interface PageResponse {
@@ -43,7 +43,12 @@ export interface AuthRequest {
 }
 
 export function formatHitResponse(hit: HitResponse): ResultItem {
-    const date = new Date(hit.timeStart);
+    // timeStart приходит как массив: [year, month, day, hour, minute, second, nanoseconds]
+    const [year, month, day, hour, minute, second] = hit.timeStart;
+    // month в Java LocalDateTime 1-based, а в JS Date 0-based, поэтому вычитаем 1
+    // Добавляем 3 часа для корректного отображения времени
+    const date = new Date(year, month - 1, day, hour + 3, minute, second);
+    
     const formattedDate = date.toLocaleDateString('ru-RU', {
         day: '2-digit',
         month: '2-digit',

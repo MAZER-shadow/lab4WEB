@@ -6,6 +6,7 @@ import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 
 @Table("hit")
@@ -35,7 +36,7 @@ public class Hit {
     private long executionTime;
 
     @Column("time_start")
-    private OffsetDateTime timeStart;
+    private LocalDateTime timeStart;
 
     @Column("user_id")
     private Long userId;
